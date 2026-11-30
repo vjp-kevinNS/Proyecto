@@ -4,7 +4,7 @@ import { Planta } from "./planta.js";
 import { ColeccionPlantas } from "./coleccion.js";
 
 // La colección todavía no está disponible hasta que llegue el JSON.
-export let coleccion = null;
+let coleccion = null;
 
 // 1. CONSTANTES Y ESTADO DE LA INTERFAZ
 const NOMBRE_APP = "Mis Plantas";
