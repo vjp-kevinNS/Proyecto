@@ -800,6 +800,14 @@ Colaboración en las restantes tareas de desarrollo del proyecto:
 
 - Comprobaciones automatizadas de la lógica, las importaciones y los eventos con un DOM simulado, incluidas las altas válidas y el rechazo de alturas inválidas.
 
+- Sesión 18 (30/11/2026): conversión de los diez registros iniciales de `js/datos.js` al fichero `datos/plantas.json` y eliminación del módulo anterior.
+
+- Carga asíncrona de las plantas mediante `fetch()` y `.then()` en `js/interfaz.js`, utilizando `ColeccionPlantas.desdeDatos()` y actualizando la página cuando llegan los datos.
+
+- Incorporación de comprobaciones de `null` en `actualizar()` y en el envío del formulario para evitar errores mientras se carga la colección.
+
+- A partir de la sesión 18, las referencias anteriores a `js/datos.js` describen la versión previa: los datos iniciales se obtienen ahora de `datos/plantas.json`.
+
 La aplicación está organizada en módulos con responsabilidades separadas:
 
 - `js/datos.js`: exporta únicamente el array `datosPlantas`, con sus diez registros originales.

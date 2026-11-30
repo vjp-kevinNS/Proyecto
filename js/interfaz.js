@@ -1,11 +1,10 @@
-import { datosPlantas } from "./datos.js";
 import { ordenar } from "./logica.js";
 import { fechaLegible } from "./fechas.js";
 import { Planta } from "./planta.js";
 import { ColeccionPlantas } from "./coleccion.js";
 
-// Creamos la colección de plantas a partir de los datos iniciales.
-export const coleccion = ColeccionPlantas.desdeDatos(datosPlantas);
+// La colección todavía no está disponible hasta que llegue el JSON.
+export let coleccion = null;
 
 // 1. CONSTANTES Y ESTADO DE LA INTERFAZ
 const NOMBRE_APP = "Mis Plantas";
@@ -151,6 +150,10 @@ function pintarResumen(mostrados) {
 
 // La misma función actualiza la página al buscar, ordenar o añadir una planta.
 function actualizar() {
+    if (coleccion === null) {
+        return;
+    }
+
     let resultado = coleccion.listar();
 
     // Primero aplicamos el buscador.
@@ -211,6 +214,10 @@ document.querySelector("#formulario")
 
         evento.preventDefault();
 
+        if (coleccion === null) {
+            return;
+        }
+
         // Number convierte el texto a número. Si está vacío, usamos NaN para que falle la validación.
         const textoAltura = campoAltura.value.trim();
         const nuevaPlanta = {
@@ -251,13 +258,19 @@ document.querySelector("#formulario")
 // 5. INICIO
 // =====================================================
 
-console.log(`${NOMBRE_APP}: ${coleccion.total} plantas cargadas`);
-console.table(coleccion.listar());
-
 // Recuperamos el último orden guardado durante 30 días.
 const ordenGuardado = leerCookie("orden");
 criterio = ordenGuardado ?? "ninguno";
-actualizar();
+
+// Cargamos los datos iniciales desde el fichero JSON.
+fetch("datos/plantas.json")
+    .then((respuesta) => respuesta.json())
+    .then((lista) => {
+        coleccion = ColeccionPlantas.desdeDatos(lista);
+        console.log(`${NOMBRE_APP}: ${coleccion.total} plantas cargadas`);
+        console.table(coleccion.listar());
+        actualizar();
+    });
 
 const vistas = [...document.querySelectorAll("[data-vista]")];
 const enlacesNavegacion = document.querySelectorAll(".barra nav a");
