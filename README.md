@@ -766,6 +766,19 @@ Tareas realizadas:
 
 - Comprobación del panel de estadísticas, de su actualización automática al añadir una planta y del funcionamiento de la búsqueda y la carga inicial tras los cambios.
 
+- Sesión 19 (02/12/2026): adaptación de la carga inicial de las plantas para utilizar `async/await` en lugar de encadenar promesas con `.then()`.
+
+- Implementación de la función asíncrona `cargarPlantas()` en `js/interfaz.js`, utilizando `fetch()` para obtener los datos de `datos/plantas.json`, comprobando `respuesta.ok` y convirtiendo la respuesta mediante `respuesta.json()`.
+
+- Implementación de la función `iniciar()` con `async/await` y `try/catch` para controlar la carga inicial de la colección y gestionar los posibles errores.
+
+- Incorporación del mensaje «Cargando…» en `index.html`, mediante el elemento `estadoCarga`, para informar mientras se reciben los datos.
+
+- Incorporación del mensaje «No se pudieron cargar las plantas» cuando se produce un error durante la carga del fichero JSON.
+
+- Comprobación visual del mensaje de carga mediante una espera temporal de dos segundos, verificando que aparece mientras se esperan los datos y desaparece al finalizar la carga.
+
+
 ### Javier Becerro Batuecas
 
 Colaboración en las restantes tareas de desarrollo del proyecto:

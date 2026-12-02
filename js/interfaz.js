@@ -1,3 +1,4 @@
+
 import { ordenar } from "./logica.js";
 import { fechaLegible } from "./fechas.js";
 import { Planta } from "./planta.js";
@@ -198,6 +199,7 @@ const ordenes = [
     ["#ordenNumero", "altura"],
     ["#ordenFecha", "fecha"]
 ];
+
 for (const [selector, orden] of ordenes) {
     document.querySelector(selector).addEventListener("click", () => elegirOrden(orden));
 }
@@ -262,15 +264,60 @@ document.querySelector("#formulario")
 const ordenGuardado = leerCookie("orden");
 criterio = ordenGuardado ?? "ninguno";
 
-// Cargamos los datos iniciales desde el fichero JSON.
-fetch("datos/plantas.json")
-    .then((respuesta) => respuesta.json())
-    .then((lista) => {
+// =====================================================
+// 6. CARGA DE DATOS CON ASYNC/AWAIT
+// =====================================================
+
+// Solicita los datos del fichero JSON y los devuelve.
+async function cargarPlantas() {
+    const respuesta = await fetch("datos/plantas.json");
+
+    // fetch no considera un error las respuestas HTTP como 404.
+    // Por eso comprobamos si la respuesta ha sido correcta.
+    if (!respuesta.ok) {
+        throw new Error("Error " + respuesta.status);
+    }
+
+    return await respuesta.json();
+}
+
+// Inicia la aplicación y controla los posibles errores de carga.
+async function iniciar() {
+    const aviso = document.querySelector("#estadoCarga");
+
+    // Mostramos el mensaje mientras esperamos los datos.
+    aviso.textContent = "Cargando…";
+
+    // ESPERA TEMPORAL DE 2 SEGUNDOS PARA COMPROBAR EL AVISO.
+    // await new Promise(resolve => setTimeout(resolve, 2000));
+
+    try {
+        // Esperamos a que termine la carga del fichero JSON.
+        const lista = await cargarPlantas();
+
+        // Convertimos los datos recibidos en objetos Planta.
         coleccion = ColeccionPlantas.desdeDatos(lista);
+
         console.log(`${NOMBRE_APP}: ${coleccion.total} plantas cargadas`);
         console.table(coleccion.listar());
+
+        // Quitamos el aviso cuando los datos se han cargado correctamente.
+        aviso.textContent = "";
+
+        // Actualizamos la página con los datos recibidos.
         actualizar();
-    });
+
+    } catch (error) {
+        // Mostramos un mensaje si ocurre algún problema durante la carga.
+        aviso.textContent = "No se pudieron cargar las plantas.";
+
+        console.error("Error al cargar las plantas:", error);
+    }
+}
+
+// =====================================================
+// 7. NAVEGACIÓN ENTRE VISTAS
+// =====================================================
 
 const vistas = [...document.querySelectorAll("[data-vista]")];
 const enlacesNavegacion = document.querySelectorAll(".barra nav a");
@@ -311,3 +358,5 @@ function mostrarVista(enfocar = false) {
 mostrarVista();
 window.addEventListener("hashchange", () => mostrarVista(true));
 
+// Arrancamos la aplicación.
+iniciar();
